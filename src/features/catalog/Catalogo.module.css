@@ -1,0 +1,20 @@
+.compartilhar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--papel);
+  max-width: calc(100% - 82px);
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 24px;
+}
+.compartilhar svg { width: 16px; height: 16px; }
+.carregando { pointer-events: none; }
+.carregando div, .carregando span {
+  background: linear-gradient(100deg, var(--areia) 30%, #f9f7f4 50%, var(--areia) 70%);
+  background-size: 300% 100%;
+  animation: carga 1.5s infinite;
+}
+.carregando span { display: block; margin-top: 15px; width: 80%; height: 22px; border-radius: 4px; }
+.carregando span:last-child { width: 45%; margin-bottom: 45px; }
+@keyframes carga { from { background-position: 100%; } to { background-position: 0; } }

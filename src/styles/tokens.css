@@ -1,0 +1,33 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fontes/dm-sans.woff2") format("woff2");
+  font-weight: 400 750;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("/assets/fontes/fraunces.woff2") format("woff2");
+  font-weight: 500 750;
+  font-display: swap;
+}
+
+:root {
+  --terra: #a23b26;
+  --vinho: #812915;
+  --creme: #fff1cc;
+  --papel: #fffdf9;
+  --tinta: #2b211d;
+  --cinza: #726963;
+  --linha: #e8e1d9;
+  --argila: #f7e8e1;
+  --areia: #f3f0eb;
+  --titulo: Fraunces, Georgia, serif;
+  --topo: 86px;
+  --margem: 5%;
+  --espaco: clamp(18px, 1.7vw, 28px);
+  font: 15px/1.45 "DM Sans", sans-serif;
+  color: var(--tinta);
+  background: var(--papel);
+  accent-color: var(--terra);
+  scroll-padding-top: calc(var(--topo) + 28px);
+}
