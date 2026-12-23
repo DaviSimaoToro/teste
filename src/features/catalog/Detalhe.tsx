@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Dialogo } from '../../components/Dialogo.tsx';
 import { preco, reais } from '../cart/precos.ts';
 import { useSacola } from '../cart/sacola.store.ts';
+import { ComposicaoKit } from './ComposicaoKit.tsx';
 import { Compra, Foto, Medida } from './ProdutoCard.tsx';
 import type { Produto } from './produto.model.ts';
 import styles from './Catalogo.module.css';
@@ -53,8 +54,7 @@ export function Detalhe({ produto, fechar, abrirSacola }: Props) {
         {produto.unidade === 'kg' && <p>Preço estimado por peça. O valor final é calculado pelo peso real na separação.</p>}
         {!!produto.faixas.length && <p>{produto.faixas.map(f =>
           `A partir de ${f.qtd_min} ${produto.unidade === 'kg' ? 'peças' : 'unidades'}: ${reais(preco(produto, f.qtd_min))}/${produto.unidade}.`).join(' ')}</p>}
-        {!!produto.componentes.length && <><h3>O que vem no kit</h3>
-          <p>{produto.componentes.map(c => <span key={c.ordem}>{c.quantidade} × {c.componente}<br /></span>)}</p></>}
+        {!!produto.componentes.length && <><h3>O que vem no kit</h3><ComposicaoKit produto={produto} /></>}
         <Compra produto={produto} />
         <button className="primario" onClick={() => {
           if (!quantidade) definir(produto.id, 1);

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calcularItem, resumirSacola } from '../src/features/cart/precos.ts';
 import { montarCatalogo } from '../src/features/catalog/catalogo.service.ts';
+import { dadosKit, pesoComponente, selecionarDestaques } from '../src/features/catalog/destaques.ts';
 import type { Catalogo } from '../src/features/catalog/produto.model.ts';
 import { periodosDisponiveis } from '../src/features/checkout/agenda.ts';
 import { formularioSchema } from '../src/features/checkout/pedido.model.ts';
@@ -42,6 +43,30 @@ test('um kit é vendido por unidade, com componentes ordenados e sem multiplicar
   assert.deepEqual(kit.componentes.map(c => c.componente), ['A', 'B']);
   assert.equal(calcularItem(kit, 2).valor, 240);
   assert.equal(calcularItem(kit, 2).economia, 60);
+});
+
+test('destaca kits uma vez e apenas ofertas com redução de preço', () => {
+  const comum = { ...produtos[0], faixas: [], precoDe: corte.preco };
+  const promocao = { ...comum, precoDe: 180 };
+  const [kit] = montarCatalogo({
+    catalogo: [{ ...corte, is_kit: true, preco_de: 200 }], faixas: [], kits: [],
+  });
+  const semDesconto = { ...comum, faixas: [{ produto_id: id, qtd_min: 2, abatimento: 0 }] };
+  assert.deepEqual(selecionarDestaques([comum, semDesconto]), { kits: [], ofertas: [] });
+  assert.deepEqual(selecionarDestaques([comum, kit, promocao, ...produtos]), {
+    kits: [kit], ofertas: [promocao, produtos[0]],
+  });
+});
+
+test('o destaque soma o peso das peças e só estima por pessoa com rendimento informado', () => {
+  const [kit] = montarCatalogo({
+    catalogo: [{ ...corte, is_kit: true, nome: 'Kit BBQ - 7 pessoas', preco: 299.9 }],
+    faixas: [],
+    kits: [{ kit_id: id, componente: 'Chuck Steak', ordem: 1, quantidade: 4, peso_padrao: 0.4 }],
+  });
+  assert.equal(pesoComponente(kit.componentes[0]), '1,6\u00a0kg');
+  assert.equal(dadosKit(kit).porPessoa, 299.9 / 7);
+  assert.equal(dadosKit({ ...kit, nome: 'Kit BBQ - 7 peças' }).porPessoa, null);
 });
 
 test('sacola legada combina IDs equivalentes e impede compra de itens indisponíveis', () => {

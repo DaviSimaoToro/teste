@@ -9,12 +9,16 @@ const fotos = import.meta.glob<string>('../../assets/{produtos,vitrine}/*.webp',
 interface Props { produto: Produto }
 
 export function Foto({ produto, completa }: Props & { completa?: boolean }) {
-  const [falhou, setFalhou] = useState(false);
-  if (!produto.imagem || falhou) return <span className="sem-foto"><IconeCategoria nome={produto.categoria} />Sem foto</span>;
-  const arquivo = new URL(produto.imagem).pathname.split('/').pop()?.replace(/\.jpg$/i, '.webp');
-  const capa = !completa && fotos[`../../assets/vitrine/${arquivo}`];
-  const src = capa || fotos[`../../assets/produtos/${arquivo}`] || produto.imagem;
-  return <img loading="lazy" src={src} onError={() => setFalhou(true)} alt={`${produto.nome} — ${produto.marca}`} />;
+  const [tentativa, setTentativa] = useState(0);
+  const arquivo = produto.imagem && new URL(produto.imagem).pathname.split('/').pop()?.replace(/\.jpg$/i, '.webp');
+  const fontes = [
+    !completa && fotos[`../../assets/vitrine/${arquivo}`],
+    fotos[`../../assets/produtos/${arquivo}`],
+    produto.imagem,
+  ].filter(Boolean);
+  const src = fontes[tentativa];
+  if (!src) return <span className="sem-foto"><IconeCategoria nome={produto.categoria} />Sem foto</span>;
+  return <img loading="lazy" src={src} onError={() => setTentativa(tentativa + 1)} alt={`${produto.nome} — ${produto.marca}`} />;
 }
 
 export function Medida({ produto }: Props) {

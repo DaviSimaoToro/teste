@@ -2,6 +2,7 @@ import { ArrowRight, ChevronDown, LayoutGrid, List, SlidersHorizontal } from 'lu
 import { useEffect, useRef, useState } from 'react';
 import { Dialogo } from '../../components/Dialogo.tsx';
 import { Header } from '../../components/Header.tsx';
+import { Destaques } from './Destaques.tsx';
 import { contar, filtrar, iniciais, type Filtros } from './filtros.ts';
 import { FiltrosCatalogo, Selecionados } from './FiltrosCatalogo.tsx';
 import { ProdutoCard } from './ProdutoCard.tsx';
@@ -78,6 +79,8 @@ export function Catalogo({ produtos, carregando, erro, recarregar, abrirProduto,
           </div>
         </div>
         <Selecionados filtros={filtros} alterar={alterar} mostrarCategoria={!!termo} />
+        {!carregando && !erro && !termo.trim() && !ativos && !lista && ordem === 'destaques' &&
+          <Destaques produtos={produtos} abrirProduto={abrirProduto} abrirSacola={abrirSacola} />}
         <div id="produtos" className={lista ? 'lista' : ''} aria-busy={carregando}>
           {carregando ? Array.from({ length: 6 }, (_, i) =>
             <article key={i} className={styles.carregando} aria-hidden="true"><div className="foto" /><span /><span /></article>)

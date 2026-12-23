@@ -21,6 +21,7 @@ const faixaSchema = z.object({
 });
 const componenteSchema = z.object({
   kit_id: z.uuid(), componente: z.string(), quantidade: z.number(), ordem: z.number(),
+  peso_padrao: z.number().nullish(), peso_medio: z.number().nullish(),
 });
 
 export const catalogoSchema = z.object({
